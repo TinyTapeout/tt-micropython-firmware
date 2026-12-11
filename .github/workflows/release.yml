@@ -9,10 +9,10 @@ jobs:
   build-micropython:
     env:
       TT_RUNS_SUPPORTED: "unknown tt08 ttihp0p2 tt09 ttihp25a ttihp0p3 ttcad25a ttihp25b ttsky25a ttgf0p1 ttsky25b ttgf0p2 ttgf0p3 ttgf26a ttgf26b ttsky26a ttsky26b ttihp26a ttihp0p4"
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout with full history and tags
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0        # Required to access all tags
           fetch-tags: true      # Ensures tags are fetched
@@ -35,20 +35,20 @@ jobs:
           echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
           echo "Using version: $VERSION ($VERSION_NAME)"
       - name: Checkout MicroPython repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: micropython/micropython
           path: micropython
           submodules: recursive  # Initialize submodules
 
       - name: Checkout custom board definition
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: psychogenic/tinytapeout_rp2350b
           path: tt_rp2350_board
 
       - name: Checkout SDK repository (current repo)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: sdk_repo
           submodules: recursive  # Initialize submodules
@@ -80,7 +80,7 @@ jobs:
              echo "revision=$GITHUB_SHA" >> fsroot/VERSION
              
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.10'
           cache: 'pip'
@@ -133,7 +133,7 @@ jobs:
              python -m uf2utils.examples.custom_pico --family rp2350-arm-s --pico-flash 4194304 --fs-bytes 3375104 --fs_root sdk_repo/fsroot --upython micropython/ports/rp2/build-tt_rp2350_board/firmware.uf2 --out /tmp/tt-demo-rp2350-${{ steps.version.outputs.version_name }}.uf2
 
       - name: Upload UF2 artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tt-demo-rp2350-${{ steps.version.outputs.version_name }}.uf2
           path: /tmp/tt-demo-rp2350-${{ steps.version.outputs.version_name }}.uf2
